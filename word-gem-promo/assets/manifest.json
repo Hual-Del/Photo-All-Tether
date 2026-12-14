@@ -1,0 +1,1106 @@
+{
+ "fps": 15,
+ "width": 390,
+ "height": 844,
+ "segments": [
+  {
+   "name": "home",
+   "start": 0,
+   "end": 36,
+   "frames": 36
+  },
+  {
+   "name": "battle",
+   "start": 36,
+   "end": 186,
+   "frames": 150
+  },
+  {
+   "name": "ach",
+   "start": 186,
+   "end": 226,
+   "frames": 40
+  },
+  {
+   "name": "result",
+   "start": 226,
+   "end": 274,
+   "frames": 48
+  },
+  {
+   "name": "forge",
+   "start": 274,
+   "end": 414,
+   "frames": 140
+  },
+  {
+   "name": "dex",
+   "start": 458,
+   "end": 493,
+   "frames": 35
+  },
+  {
+   "name": "achlist",
+   "start": 507,
+   "end": 543,
+   "frames": 36
+  },
+  {
+   "name": "map",
+   "start": 557,
+   "end": 593,
+   "frames": 36
+  },
+  {
+   "name": "home2",
+   "start": 593,
+   "end": 632,
+   "frames": 39
+  }
+ ],
+ "taps": [
+  {
+   "frame": 36,
+   "seg": null,
+   "x": 195,
+   "y": 712,
+   "label": "今日下井"
+  },
+  {
+   "frame": 68,
+   "seg": "battle",
+   "x": 195,
+   "y": 745,
+   "label": "answer"
+  },
+  {
+   "frame": 88,
+   "seg": "battle",
+   "x": 195,
+   "y": 798,
+   "label": "继续"
+  },
+  {
+   "frame": 114,
+   "seg": "battle",
+   "x": 195,
+   "y": 621,
+   "label": "answer"
+  },
+  {
+   "frame": 132,
+   "seg": "battle",
+   "x": 195,
+   "y": 798,
+   "label": "继续"
+  },
+  {
+   "frame": 160,
+   "seg": "battle",
+   "x": 195,
+   "y": 683,
+   "label": "answer"
+  },
+  {
+   "frame": 186,
+   "seg": null,
+   "x": 195,
+   "y": 798,
+   "label": "继续"
+  },
+  {
+   "frame": 197,
+   "seg": "ach",
+   "x": 205,
+   "y": 683,
+   "label": "answer"
+  },
+  {
+   "frame": 226,
+   "seg": null,
+   "x": 195,
+   "y": 798,
+   "label": "继续"
+  },
+  {
+   "frame": 274,
+   "seg": null,
+   "x": 255,
+   "y": 402,
+   "label": "开石"
+  },
+  {
+   "frame": 294,
+   "seg": "forge",
+   "x": 72,
+   "y": 749,
+   "label": "择切工"
+  },
+  {
+   "frame": 306,
+   "seg": "forge",
+   "x": 195,
+   "y": 380,
+   "label": "strike"
+  },
+  {
+   "frame": 318,
+   "seg": "forge",
+   "x": 195,
+   "y": 380,
+   "label": "strike"
+  },
+  {
+   "frame": 330,
+   "seg": "forge",
+   "x": 195,
+   "y": 380,
+   "label": "strike"
+  },
+  {
+   "frame": 414,
+   "seg": null,
+   "x": 195,
+   "y": 809,
+   "label": "收入图鉴"
+  },
+  {
+   "frame": 428,
+   "seg": null,
+   "x": 289,
+   "y": 802,
+   "label": "回首页"
+  },
+  {
+   "frame": 443,
+   "seg": null,
+   "x": 305,
+   "y": 793,
+   "label": "图鉴"
+  },
+  {
+   "frame": 458,
+   "seg": "dex",
+   "x": 86,
+   "y": 77,
+   "label": "宝石"
+  },
+  {
+   "frame": 493,
+   "seg": null,
+   "x": 36,
+   "y": 34,
+   "label": "返回"
+  },
+  {
+   "frame": 507,
+   "seg": null,
+   "x": 301,
+   "y": 34,
+   "label": "成就"
+  },
+  {
+   "frame": 543,
+   "seg": null,
+   "x": 36,
+   "y": 34,
+   "label": "返回"
+  },
+  {
+   "frame": 557,
+   "seg": null,
+   "x": 48,
+   "y": 793,
+   "label": "矿图"
+  },
+  {
+   "frame": 593,
+   "seg": null,
+   "x": 36,
+   "y": 34,
+   "label": "返回"
+  }
+ ],
+ "questions": [
+  {
+   "w": "abandon",
+   "ipa": "/əˈbændən/",
+   "cn": "v. 放弃；抛弃",
+   "sent": "",
+   "zh": "他们不得不把车丢在雪地里。",
+   "type": "en2cn",
+   "k": "rev",
+   "idx": 0,
+   "combo": 0,
+   "total": 9,
+   "opts": [
+    "vt. 使烦恼，使恼火",
+    "vt. 使失望，使受挫折",
+    "vt. 捆扎；挤满 n. 包",
+    "v. 放弃；抛弃"
+   ],
+   "ans": 3,
+   "frame": 54,
+   "seg": "battle",
+   "note": "复习"
+  },
+  {
+   "w": "capacity",
+   "ipa": "/kəˈpæsəti/",
+   "cn": "n. 容量；能力",
+   "sent": "",
+   "zh": "这个礼堂可容纳500人。",
+   "type": "en2cn",
+   "k": "rev",
+   "idx": 1,
+   "combo": 1,
+   "total": 9,
+   "opts": [
+    "n. 火箭，火箭发动机",
+    "n. 容量；能力",
+    "n. 外国人",
+    "n. 物体，容积，大批"
+   ],
+   "ans": 1,
+   "frame": 102,
+   "seg": "battle",
+   "note": "复习"
+  },
+  {
+   "w": "destroy",
+   "ipa": "disˈtrɔi",
+   "cn": "vt. 破坏；消灭；打破",
+   "sent": "",
+   "zh": "",
+   "type": "en2cn",
+   "k": "new",
+   "idx": 2,
+   "combo": 2,
+   "total": 9,
+   "opts": [
+    "vi. 隐瞒，掩埋 n. 假装",
+    "vi. 颤抖，哆嗦 n. 冷颤",
+    "vt. 破坏；消灭；打破",
+    "vt. 印刷 n. 印刷；正片"
+   ],
+   "ans": 2,
+   "frame": 146,
+   "seg": "battle",
+   "note": "新词 · 发现原石"
+  },
+  {
+   "w": "destroy",
+   "ipa": "disˈtrɔi",
+   "cn": "vt. 破坏；消灭；打破",
+   "sent": "",
+   "zh": "",
+   "type": "cn2en",
+   "k": "r1",
+   "idx": 9,
+   "combo": 9,
+   "total": 16,
+   "opts": [
+    "justify",
+    "overlook",
+    "destroy",
+    "quote"
+   ],
+   "ans": 2,
+   "frame": 186,
+   "seg": "ach",
+   "note": "连击 ×10 · 成就解锁"
+  }
+ ],
+ "forge": [
+  [
+   0,
+   "select"
+  ],
+  [
+   1,
+   "select"
+  ],
+  [
+   2,
+   "select"
+  ],
+  [
+   3,
+   "select"
+  ],
+  [
+   4,
+   "select"
+  ],
+  [
+   5,
+   "select"
+  ],
+  [
+   6,
+   "select"
+  ],
+  [
+   7,
+   "select"
+  ],
+  [
+   8,
+   "select"
+  ],
+  [
+   9,
+   "select"
+  ],
+  [
+   10,
+   "select"
+  ],
+  [
+   11,
+   "select"
+  ],
+  [
+   12,
+   "select"
+  ],
+  [
+   13,
+   "select"
+  ],
+  [
+   14,
+   "select"
+  ],
+  [
+   15,
+   "select"
+  ],
+  [
+   16,
+   "select"
+  ],
+  [
+   17,
+   "select"
+  ],
+  [
+   18,
+   "select"
+  ],
+  [
+   19,
+   "select"
+  ],
+  [
+   20,
+   "ritual"
+  ],
+  [
+   21,
+   "ritual"
+  ],
+  [
+   22,
+   "ritual"
+  ],
+  [
+   23,
+   "ritual"
+  ],
+  [
+   24,
+   "ritual"
+  ],
+  [
+   25,
+   "ritual"
+  ],
+  [
+   26,
+   "ritual"
+  ],
+  [
+   27,
+   "ritual"
+  ],
+  [
+   28,
+   "ritual"
+  ],
+  [
+   29,
+   "ritual"
+  ],
+  [
+   30,
+   "ritual"
+  ],
+  [
+   31,
+   "ritual"
+  ],
+  [
+   32,
+   "ritual"
+  ],
+  [
+   33,
+   "ritual"
+  ],
+  [
+   34,
+   "ritual"
+  ],
+  [
+   35,
+   "ritual"
+  ],
+  [
+   36,
+   "ritual"
+  ],
+  [
+   37,
+   "ritual"
+  ],
+  [
+   38,
+   "ritual"
+  ],
+  [
+   39,
+   "ritual"
+  ],
+  [
+   40,
+   "ritual"
+  ],
+  [
+   41,
+   "ritual"
+  ],
+  [
+   42,
+   "ritual"
+  ],
+  [
+   43,
+   "ritual"
+  ],
+  [
+   44,
+   "ritual"
+  ],
+  [
+   45,
+   "ritual"
+  ],
+  [
+   46,
+   "ritual"
+  ],
+  [
+   47,
+   "ritual"
+  ],
+  [
+   48,
+   "ritual"
+  ],
+  [
+   49,
+   "ritual"
+  ],
+  [
+   50,
+   "ritual"
+  ],
+  [
+   51,
+   "ritual"
+  ],
+  [
+   52,
+   "ritual"
+  ],
+  [
+   53,
+   "ritual"
+  ],
+  [
+   54,
+   "ritual"
+  ],
+  [
+   55,
+   "ritual"
+  ],
+  [
+   56,
+   "ritual"
+  ],
+  [
+   57,
+   "ritual"
+  ],
+  [
+   58,
+   "ritual"
+  ],
+  [
+   59,
+   "ritual"
+  ],
+  [
+   60,
+   "ritual"
+  ],
+  [
+   61,
+   "ritual"
+  ],
+  [
+   62,
+   "ritual"
+  ],
+  [
+   63,
+   "ritual"
+  ],
+  [
+   64,
+   "ritual"
+  ],
+  [
+   65,
+   "ritual"
+  ],
+  [
+   66,
+   "burst"
+  ],
+  [
+   67,
+   "burst"
+  ],
+  [
+   68,
+   "burst"
+  ],
+  [
+   69,
+   "burst"
+  ],
+  [
+   70,
+   "burst"
+  ],
+  [
+   71,
+   "burst"
+  ],
+  [
+   72,
+   "burst"
+  ],
+  [
+   73,
+   "burst"
+  ],
+  [
+   74,
+   "burst"
+  ],
+  [
+   75,
+   "burst"
+  ],
+  [
+   76,
+   "burst"
+  ],
+  [
+   77,
+   "burst"
+  ],
+  [
+   78,
+   "burst"
+  ],
+  [
+   79,
+   "burst"
+  ],
+  [
+   80,
+   "burst"
+  ],
+  [
+   81,
+   "burst"
+  ],
+  [
+   82,
+   "burst"
+  ],
+  [
+   83,
+   "burst"
+  ],
+  [
+   84,
+   "burst"
+  ],
+  [
+   85,
+   "burst"
+  ],
+  [
+   86,
+   "burst"
+  ],
+  [
+   87,
+   "burst"
+  ],
+  [
+   88,
+   "burst"
+  ],
+  [
+   89,
+   "burst"
+  ],
+  [
+   90,
+   "burst"
+  ],
+  [
+   91,
+   "burst"
+  ],
+  [
+   92,
+   "burst"
+  ],
+  [
+   93,
+   "burst"
+  ],
+  [
+   94,
+   "reveal"
+  ],
+  [
+   95,
+   "reveal"
+  ],
+  [
+   96,
+   "reveal"
+  ],
+  [
+   97,
+   "reveal"
+  ],
+  [
+   98,
+   "reveal"
+  ],
+  [
+   99,
+   "reveal"
+  ],
+  [
+   100,
+   "reveal"
+  ],
+  [
+   101,
+   "reveal"
+  ],
+  [
+   102,
+   "reveal"
+  ],
+  [
+   103,
+   "reveal"
+  ],
+  [
+   104,
+   "reveal"
+  ],
+  [
+   105,
+   "reveal"
+  ],
+  [
+   106,
+   "reveal"
+  ],
+  [
+   107,
+   "reveal"
+  ],
+  [
+   108,
+   "reveal"
+  ],
+  [
+   109,
+   "reveal"
+  ],
+  [
+   110,
+   "reveal"
+  ],
+  [
+   111,
+   "reveal"
+  ],
+  [
+   112,
+   "reveal"
+  ],
+  [
+   113,
+   "reveal"
+  ],
+  [
+   114,
+   "reveal"
+  ],
+  [
+   115,
+   "reveal"
+  ],
+  [
+   116,
+   "reveal"
+  ],
+  [
+   117,
+   "reveal"
+  ],
+  [
+   118,
+   "reveal"
+  ],
+  [
+   119,
+   "reveal"
+  ],
+  [
+   120,
+   "reveal"
+  ],
+  [
+   121,
+   "reveal"
+  ],
+  [
+   122,
+   "reveal"
+  ],
+  [
+   123,
+   "reveal"
+  ],
+  [
+   124,
+   "reveal"
+  ],
+  [
+   125,
+   "reveal"
+  ],
+  [
+   126,
+   "reveal"
+  ],
+  [
+   127,
+   "reveal"
+  ],
+  [
+   128,
+   "reveal"
+  ],
+  [
+   129,
+   "reveal"
+  ],
+  [
+   130,
+   "reveal"
+  ],
+  [
+   131,
+   "reveal"
+  ],
+  [
+   132,
+   "reveal"
+  ],
+  [
+   133,
+   "reveal"
+  ],
+  [
+   134,
+   "reveal"
+  ],
+  [
+   135,
+   "reveal"
+  ],
+  [
+   136,
+   "reveal"
+  ],
+  [
+   137,
+   "reveal"
+  ],
+  [
+   138,
+   "reveal"
+  ],
+  [
+   139,
+   "reveal"
+  ]
+ ],
+ "notes": {
+  "result": {
+   "title": "今日下井完成",
+   "sub": "复习 2 · 新词 7",
+   "stats": [
+    "100%正确率",
+    "16最高连击",
+    "+355经验",
+    "+1萤石"
+   ],
+   "tags": [
+    "升级 Lv.8 · 凿岩手",
+    "发现原石 · 传说"
+   ]
+  },
+  "cut": "lotus",
+  "gem": {
+   "tier": "传说",
+   "name": "星光紫水晶",
+   "cut": "莲华 Lotus",
+   "traits": [
+    "星光"
+   ],
+   "total": 13
+  },
+  "home2": {
+   "lv": "Lv.8",
+   "title": "凿岩手",
+   "ore": "15",
+   "learned": "136",
+   "goal": "25 / 25",
+   "gemtag": "镇馆之晶 · 可拖动传说星光紫水晶"
+  }
+ },
+ "gems": [
+  {
+   "file": "gem_00.webp",
+   "pal": "ruby",
+   "tier": 0,
+   "cut": "round",
+   "traits": []
+  },
+  {
+   "file": "gem_01.webp",
+   "pal": "sapphire",
+   "tier": 0,
+   "cut": "oval",
+   "traits": []
+  },
+  {
+   "file": "gem_02.webp",
+   "pal": "emerald",
+   "tier": 0,
+   "cut": "emerald",
+   "traits": []
+  },
+  {
+   "file": "gem_03.webp",
+   "pal": "citrine",
+   "tier": 0,
+   "cut": "cushion",
+   "traits": []
+  },
+  {
+   "file": "gem_04.webp",
+   "pal": "aquamarine",
+   "tier": 1,
+   "cut": "pear",
+   "traits": []
+  },
+  {
+   "file": "gem_05.webp",
+   "pal": "tanzanite",
+   "tier": 1,
+   "cut": "princess",
+   "traits": []
+  },
+  {
+   "file": "gem_06.webp",
+   "pal": "diamond",
+   "tier": 1,
+   "cut": "octagon",
+   "traits": [
+    "halo"
+   ]
+  },
+  {
+   "file": "gem_07.webp",
+   "pal": "paraiba",
+   "tier": 2,
+   "cut": "marquise",
+   "traits": [
+    "glow"
+   ]
+  },
+  {
+   "file": "gem_08.webp",
+   "pal": "padparadscha",
+   "tier": 2,
+   "cut": "heart",
+   "traits": [
+    "bi"
+   ]
+  },
+  {
+   "file": "gem_09.webp",
+   "pal": "fireopal",
+   "tier": 2,
+   "cut": "trillion",
+   "traits": []
+  },
+  {
+   "file": "gem_10.webp",
+   "pal": "blackopal",
+   "tier": 3,
+   "cut": "column",
+   "traits": [
+    "dust"
+   ]
+  },
+  {
+   "file": "gem_11.webp",
+   "pal": "alexandrite",
+   "tier": 3,
+   "cut": "crystal",
+   "traits": [
+    "shift"
+   ]
+  },
+  {
+   "file": "gem_12.webp",
+   "pal": "kunzite",
+   "tier": 1,
+   "cut": "lotus",
+   "traits": []
+  },
+  {
+   "file": "gem_13.webp",
+   "pal": "tsavorite",
+   "tier": 1,
+   "cut": "butterfly",
+   "traits": []
+  },
+  {
+   "file": "gem_14.webp",
+   "pal": "morganite",
+   "tier": 0,
+   "cut": "star8",
+   "traits": []
+  },
+  {
+   "file": "gem_15.webp",
+   "pal": "iolite",
+   "tier": 1,
+   "cut": "crescent",
+   "traits": []
+  }
+ ],
+ "hero": {
+  "frames": 36,
+  "size": 400,
+  "tier": 4,
+  "palette": "amethyst",
+  "cut": "lotus",
+  "traits": [
+   "star"
+  ]
+ },
+ "icons": {
+  "trophy": {
+   "w": 16,
+   "h": 16
+  },
+  "ore": {
+   "w": 16,
+   "h": 16
+  },
+  "gem": {
+   "w": 16,
+   "h": 16
+  },
+  "flame": {
+   "w": 16,
+   "h": 16
+  },
+  "star": {
+   "w": 13,
+   "h": 13
+  },
+  "starOff": {
+   "w": 13,
+   "h": 13
+  },
+  "book": {
+   "w": 16,
+   "h": 16
+  },
+  "cal": {
+   "w": 16,
+   "h": 16
+  },
+  "mapG": {
+   "w": 16,
+   "h": 16
+  },
+  "check": {
+   "w": 11,
+   "h": 10
+  },
+  "cross": {
+   "w": 11,
+   "h": 11
+  },
+  "pick": {
+   "w": 13,
+   "h": 13
+  },
+  "clock": {
+   "w": 9,
+   "h": 8
+  },
+  "heart": {
+   "w": 16,
+   "h": 16
+  },
+  "gear": {
+   "w": 16,
+   "h": 16
+  }
+ }
+}

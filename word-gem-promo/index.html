@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词晶矿脉 · 四六级词汇采矿｜30 秒宣传片</title>
+<link rel="stylesheet" href="assets/font.css">
+<style>
+:root{--ink:#0c0a14;--p1:#1b1827;--p2:#262234;--p3:#35304a;--p4:#4a4366;--txt:#f2efe6;--dim:#9a94b8;--gold:#ffd159;--gold2:#c98a1e;--gold3:#fff3bf;--ok:#6ee79a;--cyan:#5ee6eb;--violet:#b997e0;--px:"FPIX","Fusion Pixel 12px","Zpix","PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1440px;height:1080px;margin:-540px 0 0 -720px;overflow:hidden;background:radial-gradient(1100px 760px at 50% 42%,#1d1339 0%,#110d20 52%,#07060d 100%);font-family:var(--px);color:var(--txt);-webkit-font-smoothing:none;text-rendering:optimizeSpeed;user-select:none}
+#world{position:absolute;inset:0}
+canvas{position:absolute;left:0;top:0;display:block}
+#bg,#fx{width:1440px;height:1080px;image-rendering:pixelated}
+#fx,#spr{pointer-events:none}
+#spr{width:1440px;height:1080px}
+.abs{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap}
+img.px{image-rendering:pixelated;display:block}
+b{font-weight:normal}
+
+/* 通用：品牌、章节、片头片尾、字幕、边框 */
+#brand{left:90px;top:48px;font-size:32px;color:var(--dim);letter-spacing:2px}
+#chapter{left:90px;top:106px;display:flex;align-items:center;gap:16px}
+#chno{font-size:48px;line-height:1;color:var(--gold)}
+#chname{font-size:36px;line-height:1}
+.pips{display:flex;gap:8px;margin-left:8px}
+.pips i{width:14px;height:14px;background:var(--p3);display:block}
+.pips i.done{background:#8552b5}.pips i.on{background:var(--gold)}
+#title{left:0;top:668px;width:1440px;text-align:center;font-size:96px;line-height:1;letter-spacing:8px}
+#title span{display:inline-block;color:var(--gold);text-shadow:5px 5px 0 #3a2566,9px 9px 0 var(--ink)}
+#titleSub{left:0;top:800px;width:1440px;text-align:center;font-size:36px;letter-spacing:4px}
+#slogan{left:0;top:596px;width:1440px;text-align:center;font-size:120px;line-height:1}
+#slogan span{display:inline-block;text-shadow:6px 6px 0 #3a2566,11px 11px 0 var(--ink)}
+#slogan .g{color:var(--gold)}
+#sloganSub{left:0;top:764px;width:1440px;text-align:center;font-size:44px;color:var(--gold);letter-spacing:3px}
+#sloganBrand{left:0;top:856px;width:1440px;text-align:center;font-size:32px;color:var(--dim);letter-spacing:3px}
+#sub{position:absolute;left:0;right:0;top:948px;height:92px;display:flex;align-items:center;justify-content:center}
+#subtxt{font-size:44px;line-height:1;letter-spacing:2px;padding:18px 34px 14px;background:rgba(6,5,10,.88);border:3px solid var(--gold2);color:#fff;white-space:nowrap;box-shadow:6px 6px 0 rgba(6,5,10,.9)}
+#frame{position:absolute;inset:16px;border:4px solid var(--gold);box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 7px #7a5516,0 0 0 4px var(--ink);pointer-events:none}
+#frame::before,#frame::after{content:"";position:absolute;width:24px;height:24px;background:var(--gold);border:4px solid var(--ink)}
+#frame::before{left:-9px;top:-9px}#frame::after{right:-9px;bottom:-9px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08);cursor:pointer}
+#bar i{display:block;height:100%;width:0;background:var(--gold)}
+#hint{position:fixed;left:12px;bottom:10px;font:13px/1.4 system-ui,sans-serif;color:#8a84a8;opacity:.75;transition:opacity .4s}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--gold);background:#07060d}
+
+/* 手机：390×844 实机画面恒定 1:1 */
+#phone{position:absolute;left:0;top:0;width:414px;height:868px;padding:12px;border-radius:30px;background:#05040a;border:3px solid var(--p4);box-shadow:0 0 0 4px var(--ink),0 24px 70px rgba(0,0,0,.65),0 0 80px rgba(133,82,181,.22);visibility:hidden}
+#screen{position:static;width:390px;height:844px;border-radius:18px}
+
+/* 01 词汇 */
+#card{left:90px;top:176px;width:810px;height:620px;padding:34px 44px;background:linear-gradient(180deg,rgba(38,34,52,.95),rgba(27,24,39,.95));border:3px solid var(--p4);border-left:12px solid var(--gold);box-shadow:10px 10px 0 rgba(6,5,10,.9)}
+.tags{display:flex;gap:12px}
+.tg{font-size:32px;line-height:1;padding:8px 12px 6px;background:var(--p3)}
+.tg.gold{background:var(--gold);color:var(--ink)}
+#wordcv{position:static;margin:34px 0 10px}
+#ipa{font-size:44px;color:var(--dim);line-height:1.2}
+#cn{font-size:64px;line-height:1.3;margin-top:8px}
+#sent{font-size:32px;color:var(--dim);line-height:1.5;margin-top:22px}
+#sent u{text-decoration:none;color:var(--txt);border-bottom:4px solid var(--p4)}
+#sent.lit u{color:var(--gold);border-bottom-color:var(--gold)}
+#stamp{position:absolute;right:44px;top:40px;font-size:44px;line-height:1;padding:12px 16px 8px;color:var(--ink);background:var(--ok);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+#next{position:absolute;right:44px;bottom:40px;font-size:36px;line-height:1;padding:12px 16px 8px;color:var(--gold);border:4px solid var(--gold)}
+#next b{color:var(--txt);margin-left:10px}
+
+/* 02 获得：任务清单 → 原石 */
+#tasks{left:90px;top:190px;width:810px}
+.task{display:flex;align-items:center;gap:24px;height:104px;font-size:56px}
+.task i{flex:none;width:56px;height:56px;border:5px solid var(--p4);display:block;position:relative}
+.task.done i{background:var(--ok);border-color:var(--ink)}
+.task.done i::after{content:"";position:absolute;left:14px;top:4px;width:16px;height:30px;border:solid var(--ink);border-width:0 8px 8px 0;transform:rotate(45deg)}
+.task small{font-size:36px;color:var(--dim);margin-left:6px}
+#rough{left:90px;top:440px;display:flex;align-items:center;gap:20px;font-size:72px;line-height:1;padding:22px 34px 16px;color:var(--ink);background:var(--gold);border:5px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+#rough img{width:84px;height:84px}
+#roughRule{left:94px;top:590px;font-size:36px;color:var(--dim)}
+
+/* 03 练习：连击 */
+#combocv{left:90px;top:176px}
+#comboBar{left:90px;top:430px;display:flex;gap:12px}
+#comboBar i{width:68px;height:44px;background:var(--p3);border:4px solid var(--ink);display:block}
+#comboBar i.on{background:var(--gold)}
+#comboCap{left:90px;top:500px;font-size:36px;color:var(--dim)}
+#banner{left:90px;top:600px;width:810px;height:150px;display:flex;align-items:center;gap:26px;padding:0 34px;background:linear-gradient(90deg,#3a2a10,#1b1827 75%);border:4px solid var(--gold);box-shadow:8px 8px 0 rgba(6,5,10,.9)}
+#banner img{width:84px;height:84px}
+#banner small{display:block;font-size:32px;color:var(--gold);line-height:1.2}
+#banner b{display:block;font-size:60px;line-height:1.15}
+#banner .ore{margin-left:auto;font-size:44px;color:var(--cyan)}
+
+/* 04 进度：记忆曲线 + 数字 */
+#curve{left:90px;top:176px}
+#curveCap{left:90px;top:412px;font-size:36px;color:var(--dim)}
+#tiles{left:90px;top:500px;display:flex;gap:20px}
+.tile{width:187px;height:230px;padding:34px 0 0;text-align:center;background:rgba(27,24,39,.94);border:3px solid var(--p3);box-shadow:8px 8px 0 rgba(6,5,10,.9)}
+.tile b{font-size:84px;line-height:1;color:var(--gold)}
+.tile i{font-style:normal;font-size:40px;color:var(--dim);margin-left:2px}
+.tile span{display:block;font-size:32px;color:var(--dim);margin-top:26px}
+#streak{left:90px;top:770px;display:flex;align-items:center;gap:16px;font-size:40px}
+#streak .flames{display:flex;gap:10px}
+#streak .flames img{width:56px;height:56px;opacity:.16}
+#streak .flames img.on{opacity:1}
+#streak b{color:var(--gold);margin-left:8px}
+
+/* 05 琢晶：左栏三步，右栏揭晓 */
+#steps{left:90px;top:250px;width:380px}
+.step{display:flex;align-items:center;gap:22px;height:120px;font-size:52px;color:#6b6485}
+.step i{flex:none;width:34px;height:34px;background:var(--p3);transform:rotate(45deg);display:block}
+.step.on{color:var(--gold)}.step.on i{background:var(--gold)}
+.step.done{color:var(--txt)}.step.done i{background:#8552b5}
+#forgeRule{left:90px;top:660px;width:380px;font-size:32px;line-height:1.6;color:var(--dim);white-space:normal}
+#forgeRule b{color:var(--gold)}
+#reveal{left:970px;top:566px;width:380px;text-align:center}
+#reveal .tier{font-size:40px;color:var(--gold);line-height:1.2}
+#reveal .name{font-size:72px;line-height:1.25;text-shadow:5px 5px 0 var(--ink)}
+#reveal .sub{font-size:32px;color:var(--dim);margin-top:10px}
+
+/* 06 累计：4×4 收藏格 */
+#count{left:90px;top:164px;width:624px;text-align:center;font-size:44px;color:var(--dim)}
+#count b{font-size:72px;color:var(--gold);margin:0 12px}
+
+/* 07 成就 */
+#achHead{left:222px;top:200px;font-size:56px}
+#achHead b{font-size:96px;color:var(--gold);margin:0 14px}
+#achBar{left:90px;top:340px;width:688px;height:40px;background:var(--p2);border:4px solid var(--ink)}
+#achBar i{display:block;height:100%;background:var(--gold)}
+#badges{left:90px;top:450px;display:flex;gap:28px}
+.badge{width:210px;height:330px;padding-top:34px;text-align:center;background:#121019;border:4px solid var(--p3);box-shadow:8px 8px 0 rgba(6,5,10,.9)}
+.badge img{width:112px;height:112px;margin:0 auto;opacity:.14}
+.badge span{display:block;font-size:40px;line-height:1;margin-top:30px;color:#6b6485}
+.badge em{display:block;font-style:normal;font-size:32px;line-height:1;margin-top:18px;color:var(--cyan);opacity:0}
+.badge.on{background:#33260f;border-color:var(--gold)}
+.badge.on img{opacity:1}.badge.on span{color:var(--txt)}.badge.on em{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="world">
+  <canvas id="bg" width="720" height="540"></canvas>
+  <div id="brand" class="abs">词晶矿脉</div>
+  <div id="chapter" class="abs"><b id="chno">01</b><span id="chname">词汇</span><div class="pips"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+  <div id="card" class="abs">
+    <div class="tags"><span class="tg gold">四级核心词</span><span class="tg">复习</span></div>
+    <canvas id="wordcv"></canvas>
+    <div id="ipa"></div><div id="cn"></div><div id="sent"></div>
+    <div id="stamp">开采成功</div>
+    <div id="next">下次复习<b>1 天后</b></div>
+  </div>
+
+  <div id="tasks" class="abs">
+    <div class="task"><i></i>复习 2 词</div>
+    <div class="task"><i></i>学会 1 个新词</div>
+  </div>
+  <div id="rough" class="abs"><img class="px" id="roughIcon" alt=""><span>原石 ×1</span></div>
+  <div id="roughRule" class="abs">每学 10 个新词 / 每复习 20 次，得 1 块原石</div>
+
+  <canvas id="combocv" class="abs" width="810" height="230"></canvas>
+  <div id="comboBar" class="abs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="comboCap" class="abs">连击越高，经验越多</div>
+  <div id="banner" class="abs"><img class="px" id="bannerIcon" alt=""><div><small>成就解锁</small><b>连击 ×10</b></div><span class="ore">+2 萤石</span></div>
+
+  <canvas id="curve" class="abs" width="810" height="220"></canvas>
+  <div id="curveCap" class="abs">艾宾浩斯 10 节点 · 5 分钟 → 120 天</div>
+  <div id="tiles" class="abs">
+    <div class="tile"><b id="tv0">0</b><i>%</i><span>正确率</span></div>
+    <div class="tile"><b id="tv1">0</b><span>最高连击</span></div>
+    <div class="tile"><b id="tv2">+0</b><span>经验</span></div>
+    <div class="tile"><b id="tv3">0</b><i>/25</i><span>今日新词</span></div>
+  </div>
+  <div id="streak" class="abs"><span>连续打卡</span><div class="flames"></div><b>7 天</b></div>
+
+  <div id="steps" class="abs">
+    <div class="step"><i></i>择切工</div>
+    <div class="step"><i></i>落三锤</div>
+    <div class="step"><i></i>晶光现</div>
+  </div>
+  <div id="forgeRule" class="abs">每块原石<b>三选一切工</b>，落锤三击，揭晓品质与词条</div>
+  <div id="reveal" class="abs"><div class="tier">传说 LEGENDARY</div><div class="name">星光紫水晶</div><div class="sub">莲华 Lotus · 词条 星光</div></div>
+
+  <div id="count" class="abs">宝石收藏<b id="countN">12</b>颗</div>
+  <div id="achHead" class="abs">矿工成就<b>10</b>/ 22</div>
+  <div id="achBar" class="abs"><i></i></div>
+  <div id="badges" class="abs">
+    <div class="badge"><img class="px" alt=""><span>连击 ×10</span><em>+2 萤石</em></div>
+    <div class="badge"><img class="px" alt=""><span>初次清空</span><em>+2 萤石</em></div>
+    <div class="badge"><img class="px" alt=""><span>百词入门</span><em>+2 萤石</em></div>
+  </div>
+
+  <div id="phone"><canvas id="screen" width="390" height="844"></canvas></div>
+  <canvas id="spr" width="1440" height="1080"></canvas>
+  <canvas id="fx" width="720" height="540"></canvas>
+
+  <div id="title" class="abs"><span>词</span><span>晶</span><span>矿</span><span>脉</span></div>
+  <div id="titleSub" class="abs">四六级词汇 · 星穹采矿</div>
+  <div id="slogan" class="abs"><span>挖</span><span class="g">词</span><span class="g">晶</span><span>，</span><span>过</span><span>四</span><span>六</span><span>级</span></div>
+  <div id="sloganSub" class="abs">今日下井 · 每天 10 分钟</div>
+  <div id="sloganBrand" class="abs">词晶矿脉 · 四六级词汇采矿</div>
+ </div>
+ <div id="flash"></div>
+ <div id="sub"><span id="subtxt"></span></div>
+ <div id="frame"></div>
+ <div id="bar"><i></i></div>
+ <div id="loading">加载中 <b id="loadpct">0</b>%</div>
+</div>
+<div id="hint">空格 暂停/播放 · ←→ 跳转 · R 重播 · 点击底部进度条定位</div>
+<script src="assets/manifest.js"></script>
+<script>
+(() => {
+'use strict';
+const M = window.PROMO_MANIFEST, FPS = M.fps, DUR = 30;
+const $ = s => document.querySelector(s);
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const E = { lin: t => t, out: t => 1 - Math.pow(1 - t, 3), in: t => t * t * t, io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); } };
+const tw = (t, a, b, e = E.out) => e(prog(t, a, b));
+const rnd = (i, s = 0) => { let x = (Math.imul(i + 1, 2654435761) ^ Math.imul(s + 7, 40503)) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; x ^= x >>> 13; x = Math.imul(x, 3266489917) >>> 0; x ^= x >>> 16; return (x >>> 0) / 4294967296; };
+
+/* ---------- 镜头表：手机里播放的实机帧（seg = 素材段，a..b = 段内帧号，speed = 源帧/片内帧） ---------- */
+const SHOTS = [
+  { seg: 'home', a: 27, b: 36 },               // 首页 → 点「今日下井」
+  { seg: 'battle', a: 0, b: 4 },               // 应用内转场
+  { seg: 'battle', a: 4, b: 52 },              // 第 1 题 abandon
+  { seg: 'battle', a: 114, b: 150 },           // 第 3 题学会新词 → 发现原石
+  { seg: 'ach', a: 6, b: 40 },                 // 第 10 连击 → 成就解锁
+  { seg: 'result', a: 0, b: 48 },              // 结算
+  { seg: 'forge', a: 8, b: 20 },               // 择切工
+  { seg: 'forge', a: 20, b: 66, speed: 1.3 },  // 落锤三击
+  { seg: 'forge', a: 66, b: 94, speed: 1.5 },  // 晶光迸裂
+  { seg: 'forge', a: 94, b: 130 },             // 揭晓
+  { seg: 'dex', a: 6, b: 35 },                 // 图鉴
+  { seg: 'achlist', a: 14, b: 36 },            // 成就
+];
+let acc = 2.6;
+for (const sh of SHOTS) { sh.t = acc; sh.speed = sh.speed || 1; acc += (sh.b - sh.a) / FPS / sh.speed; }
+const segStart = Object.fromEntries(M.segments.map(s => [s.name, s.start]));
+const srcT = (seg, idx) => { const sh = SHOTS.find(s => s.seg === seg && idx >= s.a && idx < s.b); return sh ? sh.t + (idx - sh.a) / FPS / sh.speed : null; };
+const tapOf = (label, n = 0) => { const tp = M.taps.filter(t => t.label === label)[n], s = M.segments.find(s => tp.frame >= s.start && tp.frame < s.start + s.frames) || M.segments.find(s => s.start === tp.frame); return { seg: s.name, idx: tp.frame - s.start }; };
+const ANS = [0, 1, 2, 3].map(n => tapOf('answer', n));                  // 四次「点选答案」：第 1 题 / 第 2 题 / 第 3 题 / 第 10 连击
+const forgePhase = p => M.forge.find(e => e[1] === p)[0];
+const C = [2.6, SHOTS[3].t, SHOTS[4].t, SHOTS[5].t, SHOTS[6].t, SHOTS[10].t, SHOTS[11].t, SHOTS[11].t + 1.47 + 0.25];   // 章节起点：词汇/获得/练习/进度/琢晶/累计/成就/结尾
+const T = {
+  q1: srcT(ANS[0].seg, ANS[0].idx), q3: srcT(ANS[2].seg, ANS[2].idx), ach: srcT(ANS[3].seg, ANS[3].idx), cut: srcT('forge', 20), hit: [37, 49, 61].map(i => srcT('forge', i)),
+  burst: srcT('forge', forgePhase('burst')), reveal: srcT('forge', forgePhase('reveal')), card: srcT('forge', forgePhase('reveal') + 11), chip: srcT('forge', forgePhase('reveal') + 23),
+  end: C[7],
+};
+const CH = [['01', '词汇'], ['02', '获得'], ['03', '练习'], ['04', '进度'], ['05', '琢晶'], ['06', '累计'], ['07', '成就']];
+const SUBS = [
+  [0.5, 2.5, '背单词，像采矿一样上瘾'], [2.9, 6.5, '四六级核心词，边挖边记'], [6.8, 8.95, '学满 10 个词，得 1 块原石'], [9.2, 11.2, '答对连击，越挖越上头'],
+  [11.5, 14.35, '记忆曲线 10 节点 · 进度看得见'], [14.7, 17.55, '择切工，落三锤'], [17.7, 21.25, '晶光迸裂，原石变成宝石'],
+  [21.55, 23.2, '宝石入库，3 颗同品质可合成'], [23.45, 24.9, '任务达成，成就逐个点亮'],
+];
+
+/* ---------- 素材 ---------- */
+const FR = {}, IMG = {};
+const pad = n => String(n).padStart(3, '0');
+const fkey = (seg, i) => seg + '_' + pad(i);
+const jobs = [];
+for (const sh of SHOTS) for (let i = sh.a; i < sh.b; i++) jobs.push(['assets/frames/' + fkey(sh.seg, i) + '.webp', fkey(sh.seg, i), FR]);
+for (let i = 0; i < M.hero.frames; i++) jobs.push([`assets/gems/hero_${String(i).padStart(2, '0')}.webp`, 'hero' + i, IMG]);
+M.gems.forEach((g, i) => jobs.push(['assets/gems/' + g.file, 'gem' + i, IMG]));
+for (const k of ['trophy', 'ore', 'gem', 'flame']) jobs.push([`assets/gems/icon_${k}.png`, 'icon_' + k, IMG]);
+const load = ([src, key, bag]) => new Promise((res, rej) => { const im = new Image(); im.onload = () => { bag[key] = im; res(); }; im.onerror = () => rej(new Error('素材加载失败：' + src)); im.src = src; });
+
+/* ---------- App 自带的 5×7 像素字体（用于大号英文单词与数字） ---------- */
+const FONT = { A: '.###./#...#/#...#/#####/#...#/#...#/#...#', B: '####./#...#/#...#/####./#...#/#...#/####.', C: '.###./#...#/#..../#..../#..../#...#/.###.', D: '####./#...#/#...#/#...#/#...#/#...#/####.', E: '#####/#..../#..../####./#..../#..../#####', F: '#####/#..../#..../####./#..../#..../#....', G: '.###./#...#/#..../#.###/#...#/#...#/.###.', H: '#...#/#...#/#...#/#####/#...#/#...#/#...#', I: '.###./..#../..#../..#../..#../..#../.###.', J: '..###/...#./...#./...#./...#./#..#./.##..', K: '#...#/#..#./#.#../##.../#.#../#..#./#...#', L: '#..../#..../#..../#..../#..../#..../#####', M: '#...#/##.##/#.#.#/#.#.#/#...#/#...#/#...#', N: '#...#/##..#/#.#.#/#..##/#...#/#...#/#...#', O: '.###./#...#/#...#/#...#/#...#/#...#/.###.', P: '####./#...#/#...#/####./#..../#..../#....', Q: '.###./#...#/#...#/#...#/#.#.#/#..#./.##.#', R: '####./#...#/#...#/####./#.#../#..#./#...#', S: '.####/#..../#..../.###./....#/....#/####.', T: '#####/..#../..#../..#../..#../..#../..#..', U: '#...#/#...#/#...#/#...#/#...#/#...#/.###.', V: '#...#/#...#/#...#/#...#/#...#/.#.#./..#..', W: '#...#/#...#/#...#/#.#.#/#.#.#/##.##/#...#', X: '#...#/#...#/.#.#./..#../.#.#./#...#/#...#', Y: '#...#/#...#/.#.#./..#../..#../..#../..#..', Z: '#####/....#/...#./..#../.#.../#..../#####', 0: '.###./#...#/#..##/#.#.#/##..#/#...#/.###.', 1: '..#../.##../..#../..#../..#../..#../.###.', 2: '.###./#...#/....#/...#./..#../.#.../#####', 3: '####./....#/....#/.###./....#/....#/####.', 4: '...#./..##./.#.#./#..#./#####/...#./...#.', 5: '#####/#..../####./....#/....#/#...#/.###.', 6: '.###./#..../#..../####./#...#/#...#/.###.', 7: '#####/....#/...#./..#../..#../..#../..#..', 8: '.###./#...#/#...#/.###./#...#/#...#/.###.', 9: '.###./#...#/#...#/.####/....#/....#/.###.', a: '...../...../.###./....#/.####/#...#/.####', b: '#..../#..../####./#...#/#...#/#...#/####.', c: '...../...../.###./#...#/#..../#...#/.###.', d: '....#/....#/.####/#...#/#...#/#...#/.####', e: '...../...../.###./#...#/#####/#..../.###.', f: '..##./.#..#/.#.../###../.#.../.#.../.#...', g: '...../...../.####/#...#/#...#/#...#/.####/....#/.###.', h: '#..../#..../####./#...#/#...#/#...#/#...#', i: '..#../...../.##../..#../..#../..#../.###.', j: '...#./...../..##./...#./...#./...#./...#./#..#./.##..', k: '#..../#..../#..#./#.#../##.../#.#../#..#./#...#', l: '.##../..#../..#../..#../..#../..#../.###.', m: '...../...../##.#./#.#.#/#.#.#/#.#.#/#.#.#', n: '...../...../####./#...#/#...#/#...#/#...#', o: '...../...../.###./#...#/#...#/#...#/.###.', p: '...../...../####./#...#/#...#/#...#/####./#..../#....', q: '...../...../.####/#...#/#...#/#...#/.####/....#/....#', r: '...../...../#.##./##..#/#..../#..../#....', s: '...../...../.####/#..../.###./....#/####.', t: '.#.../.#.../###../.#.../.#.../.#..#/..##.', u: '...../...../#...#/#...#/#...#/#...#/.####', v: '...../...../#...#/#...#/#...#/.#.#./..#..', w: '...../...../#...#/#.#.#/#.#.#/#.#.#/.#.#.', x: '...../...../#...#/.#.#./..#../.#.#./#...#', y: '...../...../#...#/#...#/#...#/#...#/.####/....#/.###.', z: '...../...../#####/...#./..#../.#.../#####', ' ': '.../.../.../.../.../.../...', '-': '...../...../...../#####/...../...../.....', '.': '...../...../...../...../...../.##../.##..', '+': '...../..#../..#../#####/..#../..#../.....', '×': '...../#...#/.#.#./..#../.#.#./#...#/.....', '?': '.###./#...#/....#/...#./..#../...../..#..' };
+const glyph = ch => { const r = (FONT[ch] || FONT['?'] || FONT['-']).split('/'); return { r, w: r[0].length }; };
+const textW = (s, sc) => { let w = 0; for (const ch of s) w += glyph(ch).w + 1; return Math.max(0, w - 1) * sc; };
+function drawPix(c, s, x, y, sc, col, sh) {
+  for (let pass = sh ? 0 : 1; pass < 2; pass++) {
+    c.fillStyle = pass ? col : sh; let cx = x;
+    for (const ch of s) { const g = glyph(ch); for (let r = 0; r < g.r.length; r++) for (let k = 0; k < g.w; k++) if (g.r[r][k] === '#') c.fillRect(cx + k * sc + (pass ? 0 : sc), y + r * sc + (pass ? 0 : sc), sc, sc); cx += (g.w + 1) * sc; }
+  }
+}
+
+/* ---------- 画布 ---------- */
+const stage = $('#stage'), world = $('#world');
+const bg = $('#bg').getContext('2d'), fx = $('#fx').getContext('2d'), spr = $('#spr').getContext('2d'), scr = $('#screen').getContext('2d');
+const set = (el, o, x = 0, y = 0, s = 1) => {
+  if (o <= 0.002) { if (el._v !== 0) { el.style.visibility = 'hidden'; el._v = 0; } return false; }
+  if (el._v !== 1) { el.style.visibility = 'visible'; el._v = 1; }
+  el.style.opacity = o >= 0.998 ? '' : o.toFixed(3);
+  el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)` + (s !== 1 ? ` scale(${s.toFixed(4)})` : '');
+  return true;
+};
+const inout = (t, a, b, din = 0.35, dout = 0.22, dist = 40) => { const i = prog(t, a, a + din), o = prog(t, b - dout, b); return { o: E.out(i) * (1 - E.in(o)), x: 0, y: (1 - E.out(i)) * dist - E.in(o) * dist * 0.5 }; };
+
+/* ---------- 手机：位置、实机帧、点按涟漪 ---------- */
+const PX_A = 948, PX_B = 513, PY = 40;
+function phonePos(t) {
+  let x = lerp(1560, PX_A, tw(t, 2.2, 2.85, E.back)), y = PY;
+  x = lerp(x, PX_B, tw(t, C[4] - 0.35, C[4] + 0.3, E.io));
+  x = lerp(x, PX_A, tw(t, C[5] - 0.35, C[5] + 0.3, E.io));
+  y = lerp(y, 1160, tw(t, T.end, T.end + 0.6, E.in));
+  return [Math.round(x), Math.round(y)];
+}
+const TAPS = M.taps.map(tp => { const s = M.segments.find(s => tp.frame >= s.start && tp.frame < s.start + s.frames) || M.segments.find(s => s.start === tp.frame); return s ? { x: tp.x, y: tp.y, seg: s.name, idx: tp.frame - s.start } : null; }).filter(Boolean);
+function drawPhone(t) {
+  const sh = SHOTS.filter(s => t >= s.t).pop();
+  scr.fillStyle = '#07060d'; scr.fillRect(0, 0, 390, 844);
+  if (!sh) return;
+  const i = clamp(sh.a + Math.floor((t - sh.t) * FPS * sh.speed + 1e-6), sh.a, sh.b - 1), k = SHOTS.indexOf(sh);
+  if (k > 0 && t - sh.t < 0.2 && SHOTS[k - 1].seg !== sh.seg) {                       // 跳切：整屏推入
+    const p = Math.round(E.io((t - sh.t) / 0.2) * 390);
+    scr.drawImage(FR[fkey(SHOTS[k - 1].seg, SHOTS[k - 1].b - 1)], -p, 0); scr.drawImage(FR[fkey(sh.seg, i)], 390 - p, 0);
+  } else scr.drawImage(FR[fkey(sh.seg, i)], 0, 0);
+  for (const tp of TAPS) {                                                             // 点按涟漪
+    if (tp.seg !== sh.seg || tp.idx < sh.a - 1 || tp.idx >= sh.b) continue;
+    const d = t - (sh.t + (tp.idx - sh.a) / FPS / sh.speed); if (d < -0.03 || d > 0.42) continue;
+    const q = clamp(d / 0.42);
+    scr.lineWidth = 4; scr.strokeStyle = `rgba(255,255,255,${(0.95 * (1 - q)).toFixed(3)})`;
+    scr.beginPath(); scr.arc(tp.x, tp.y, 12 + 34 * E.out(q), 0, 6.2832); scr.stroke();
+    scr.fillStyle = `rgba(255,255,255,${(0.75 * (1 - q)).toFixed(3)})`; scr.beginPath(); scr.arc(tp.x, tp.y, 11, 0, 6.2832); scr.fill();
+  }
+}
+
+/* ---------- 宝石精灵：主角宝石的全程轨迹 ---------- */
+const GX = 90, GY = 252, CELL = 144, GAP = 16;
+const slotXY = i => [GX + (i % 4) * (CELL + GAP), GY + Math.floor(i / 4) * (CELL + GAP)];
+function heroState(t) {
+  const fly = (a, b, p0, p1, e = E.io) => { const k = e(prog(t, a, b)); return { x: lerp(p0[0], p1[0], k), y: lerp(p0[1], p1[1], k), s: lerp(p0[2], p1[2], k) }; };
+  if (t < 2.2) { const k = tw(t, 0.7, 1.5, E.back); return { x: 720, y: 400, s: 400 * lerp(0.55, 1, k), a: tw(t, 0.7, 1.3) }; }
+  if (t < T.reveal) return fly(2.2, 2.85, [720, 400, 400], [58, 68, 48]);
+  if (t < C[5] - 0.1) { const p = fly(T.reveal + 0.1, T.reveal + 0.6, [720, 470, 60], [1160, 320, 400], E.back); p.y += Math.sin((t - T.reveal) * 2.4) * 6 * prog(t, T.reveal + 0.6, T.reveal + 1); return p; }
+  if (t < T.end) { const [sx, sy] = slotXY(12), a = [sx + CELL / 2, sy + CELL / 2, 132]; return t < C[6] - 0.1 ? fly(C[5] - 0.1, C[5] + 0.7, [1160, 320, 400], a) : fly(C[6] - 0.1, C[6] + 0.5, a, [146, 252, 112]); }
+  return fly(T.end, T.end + 0.65, [146, 252, 112], [720, 310, 400]);
+}
+function drawSprites(t) {
+  spr.clearRect(0, 0, 1440, 1080);
+  const o = 1 - tw(t, C[6] - 0.1, C[6] + 0.2, E.in);                                    // 4×4 收藏格（先画，宝石压在上面）
+  if (t >= C[5] && o > 0) {
+    spr.globalAlpha = o;
+    for (let i = 0; i < 16; i++) {
+      const [x, y] = slotXY(i), p = tw(t, C[5] + 0.05 + i * 0.05, C[5] + 0.35 + i * 0.05, E.back); if (p <= 0) continue;
+      spr.fillStyle = i < 13 ? '#161324' : '#0e0c18'; spr.fillRect(x, y, CELL, CELL);
+      spr.lineWidth = 4; spr.strokeStyle = i === 12 ? '#ffd159' : i < 13 ? '#3a3352' : '#221e30';
+      if (i >= 13) spr.setLineDash([10, 10]);
+      spr.strokeRect(x + 2, y + 2, CELL - 4, CELL - 4); spr.setLineDash([]);
+      if (i < 12) { const s = 120 * p; spr.drawImage(IMG['gem' + i], x + CELL / 2 - s / 2, y + CELL / 2 - s / 2, s, s); }
+    }
+    spr.globalAlpha = 1;
+  }
+  const h = heroState(t);
+  if (h.a > 0) spr.globalAlpha = h.a;
+  spr.drawImage(IMG['hero' + (Math.floor(t * 9) % M.hero.frames)], Math.round(h.x - h.s / 2), Math.round(h.y - h.s / 2), Math.round(h.s), Math.round(h.s));
+  spr.globalAlpha = 1;
+}
+
+/* ---------- 背景星空：低分辨率画布，2 倍放大成像素点 ---------- */
+function drawBg(t) {
+  bg.clearRect(0, 0, 720, 540);
+  const boost = 0.55 + 0.45 * (1 - prog(t, 2.2, 3.2)) + 0.45 * prog(t, T.end, T.end + 1);
+  for (let i = 0; i < 150; i++) {
+    bg.globalAlpha = clamp(boost * (0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * (0.8 + rnd(i, 3) * 2.2) + rnd(i, 4) * 6.28))));
+    bg.fillStyle = i % 9 === 0 ? '#ffd159' : i % 5 === 0 ? '#b997e0' : '#ffffff';
+    bg.fillRect(Math.floor(rnd(i, 1) * 720), Math.floor(rnd(i, 2) * 540), i % 7 === 0 ? 2 : 1, i % 7 === 0 ? 2 : 1);
+  }
+  bg.globalAlpha = 1;
+}
+
+/* ---------- 特效层：星尘、冲击环、光芒、碎片、拖尾、星芒 ---------- */
+const RINGS = [];
+const ring = (t0, x, y, r0, r1, d, c, w) => RINGS.push({ t0, x, y, r0, r1, d, c, w });
+ring(1.45, 720, 400, 120, 620, 0.7, '#ffd159', 5);
+ring(T.q1 + 0.05, 742, 232, 30, 120, 0.4, '#6ee79a', 5);
+T.hit.forEach((h, i) => ring(h, 720, 420, 50, 380 + i * 90, 0.45, '#ffd159', 6));
+ring(T.burst, 720, 420, 80, 1000, 0.7, '#ffffff', 9); ring(T.burst + 0.08, 720, 420, 60, 760, 0.8, '#ffd159', 6);
+ring(T.reveal, 1160, 320, 120, 560, 0.6, '#b997e0', 7);
+ring(C[5] + 0.7, slotXY(12)[0] + CELL / 2, slotXY(12)[1] + CELL / 2, 60, 260, 0.45, '#ffd159', 6);
+for (let i = 0; i < 3; i++) ring(C[6] + 0.2 + i * 0.4, 195 + i * 238, 540, 70, 210, 0.4, '#ffd159', 5);
+ring(T.end + 0.6, 720, 310, 140, 640, 0.7, '#ffd159', 5);
+const RAYS = [[T.burst, 1.0, 720, 420, 26, '#fff3bf'], [T.reveal, 0.9, 1160, 320, 20, '#b997e0'], [T.end + 0.6, 1.2, 720, 310, 24, '#ffd159'], [1.45, 0.9, 720, 400, 20, '#b997e0']];
+const TRAILS = [[T.reveal + 0.1, T.reveal + 0.6], [C[5] - 0.1, C[5] + 0.7], [T.end, T.end + 0.65]];
+const SHAKES = [...T.hit.map((h, i) => [h, 5 + i * 2]), [T.burst, 14], [T.reveal, 7]];
+const shakeAt = t => { let dx = 0, dy = 0; for (const [t0, amp] of SHAKES) { const d = t - t0; if (d >= 0 && d < 0.18) { const k = amp * (1 - d / 0.18); dx += Math.sin(d * 110) * k; dy += Math.cos(d * 85) * k * 0.6; } } return [Math.round(dx), Math.round(dy)]; };
+const pulse = (t, t0, d) => t >= t0 ? 1 - prog(t, t0, t0 + d) : 0;
+const flashAt = t => Math.max(pulse(t, 0, 0.3), 0.28 * pulse(t, 1.45, 0.35), 0.85 * pulse(t, T.burst, 0.35), 0.3 * pulse(t, T.reveal, 0.3));
+function pxRing(c, cx, cy, r, col, w) { c.fillStyle = col; const n = Math.max(20, Math.ceil(r * 4)); for (let i = 0; i < n; i++) { const a = i / n * 6.2832; c.fillRect(Math.round(cx + Math.cos(a) * r - w / 2), Math.round(cy + Math.sin(a) * r - w / 2), w, w); } }
+function spark(c, x, y, s, a, col) { c.globalAlpha = a; c.fillStyle = col; c.fillRect(x - s, y, s * 2 + 1, 1); c.fillRect(x, y - s, 1, s * 2 + 1); c.globalAlpha = 1; }
+function drawFx(t) {
+  fx.clearRect(0, 0, 720, 540);
+  if (t < 1.8) for (let i = 0; i < 260; i++) {                                   // 开场：星尘向中心汇聚成宝石
+    const ta = 0.45 + rnd(i, 5) * 1.0, q = E.in(prog(t, 0.05, ta)); if (t > ta + 0.05) continue;
+    const a0 = rnd(i, 6) * 6.2832, r0 = (260 + rnd(i, 7) * 420) * (1 - q);
+    fx.globalAlpha = clamp(0.25 + q); fx.fillStyle = ['#ffd159', '#ffffff', '#b997e0', '#5ee6eb'][i % 4];
+    fx.fillRect(Math.round(360 + Math.cos(a0) * r0), Math.round(200 + Math.sin(a0) * r0 * 0.7), i % 6 === 0 ? 3 : 2, i % 6 === 0 ? 3 : 2);
+  }
+  for (const r of RINGS) { const d = t - r.t0; if (d < 0 || d > r.d) continue; const q = d / r.d; pxRing(fx, r.x / 2, r.y / 2, lerp(r.r0, r.r1, E.out(q)) / 2, r.c, Math.max(1, Math.round(r.w * (1 - q * 0.7) / 2))); }
+  for (const [t0, d, x, y, n, col] of RAYS) {
+    const q = (t - t0) / d; if (q < 0 || q > 1) continue;
+    fx.globalAlpha = 0.55 * (1 - q); fx.strokeStyle = col; fx.lineWidth = 2;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.2832 + t * 0.5, r0 = lerp(40, 160, E.out(q)) / 2, r1 = lerp(200, 620, E.out(q)) / 2; fx.beginPath(); fx.moveTo(x / 2 + Math.cos(a) * r0, y / 2 + Math.sin(a) * r0); fx.lineTo(x / 2 + Math.cos(a) * r1, y / 2 + Math.sin(a) * r1); fx.stroke(); }
+  }
+  const d = t - T.burst;                                                           // 晶光迸裂的碎片
+  if (d >= 0 && d < 1.1) for (let i = 0; i < 90; i++) {
+    const a = rnd(i, 8) * 6.2832, v = 160 + rnd(i, 9) * 520, s = 1 + Math.floor(rnd(i, 10) * 3);
+    fx.globalAlpha = clamp(1.4 - d * 1.3); fx.fillStyle = ['#ffd159', '#ffffff', '#b997e0', '#5ee6eb', '#ff8a5c'][i % 5];
+    fx.fillRect(Math.round(360 + Math.cos(a) * v * d), Math.round(210 + Math.sin(a) * v * d * 0.8 + 240 * d * d), s, s);
+  }
+  for (const [a, b] of TRAILS) {                                                   // 宝石飞行拖尾
+    if (t < a || t > b + 0.5) continue;
+    for (let k = 0; k < 16; k++) { const tk = a + (b - a) * k / 16, dd = t - tk; if (dd < 0 || dd > 0.5) continue; const h = heroState(tk); fx.globalAlpha = 1 - dd / 0.5; fx.fillStyle = k % 2 ? '#ffd159' : '#ffffff'; fx.fillRect(Math.round((h.x + (rnd(k, 11) - 0.5) * h.s * 0.6) / 2), Math.round((h.y + (rnd(k, 12) - 0.5) * h.s * 0.6) / 2), 2, 2); }
+  }
+  const d0 = t - (C[4] + 0.4);                                                     // 揭晓前：右栏的虚线占位环，暗示宝石将落在这里
+  if (d0 > 0 && t < T.reveal) {
+    fx.globalAlpha = 0.8 * Math.min(1, d0) * (1 - prog(t, T.reveal - 0.2, T.reveal)); fx.fillStyle = '#8a78b3';
+    for (let i = 0; i < 64; i++) if ((i + Math.floor(t * 12)) % 4 < 2) { const a = i / 64 * 6.2832; fx.fillRect(Math.round(579 + Math.cos(a) * 80), Math.round(159 + Math.sin(a) * 80), 3, 3); }
+    drawPix(fx, '?', 570, 146, 4, '#b997e0');
+  }
+  fx.globalAlpha = 1;
+  const hs = heroState(t);                                                         // 大宝石周围的星芒
+  if (hs.s > 200 && hs.a !== 0) for (let i = 0; i < 18; i++) {
+    const ph = (t * (0.7 + rnd(i, 13) * 0.8) + rnd(i, 14)) % 1, a = rnd(i, 15) * 6.2832 + t * 0.2, r = hs.s * (0.5 + rnd(i, 16) * 0.35);
+    spark(fx, Math.round((hs.x + Math.cos(a) * r) / 2), Math.round((hs.y + Math.sin(a) * r) / 2), ph < 0.5 ? 2 : 1, Math.sin(ph * 3.1416) * 0.9, i % 3 ? '#ffffff' : '#ffd159');
+  }
+}
+
+/* ---------- 文字与面板 ---------- */
+const el = id => document.getElementById(id);
+const brand = el('brand'), chapter = el('chapter'), chno = el('chno'), chname = el('chname'), pips = [...chapter.querySelectorAll('.pips i')];
+const card = el('card'), stamp = el('stamp'), sent = el('sent'), next = el('next');
+const tasks = [...document.querySelectorAll('#tasks .task')], rough = el('rough'), roughRule = el('roughRule');
+const combocv = el('combocv'), comboBar = [...el('comboBar').children], comboCap = el('comboCap'), banner = el('banner');
+const curve = el('curve'), curveCap = el('curveCap'), tiles = [...document.querySelectorAll('#tiles .tile')], streak = el('streak'), flames = [...streak.querySelector('.flames').children];
+const steps = [...document.querySelectorAll('#steps .step')], forgeRule = el('forgeRule'), reveal = el('reveal');
+const count = el('count'), countN = el('countN'), achHead = el('achHead'), achBar = el('achBar'), badges = [...document.querySelectorAll('#badges .badge')];
+const title = el('title'), titleSub = el('titleSub'), slogan = el('slogan'), sloganSub = el('sloganSub'), sloganBrand = el('sloganBrand');
+const phone = el('phone'), sub = el('sub'), subtxt = el('subtxt'), flash = el('flash'), bar = el('bar').firstElementChild;
+
+function initStatic() {
+  const Q1 = M.questions[0];
+  el('ipa').textContent = Q1.ipa; el('cn').textContent = Q1.cn;
+  el('sent').innerHTML = 'They had to <u>abandon</u> the car in the snow.<br>他们不得不把车丢在雪地里。';
+  const wc = el('wordcv'), c = wc.getContext('2d'), sc = 16;
+  wc.width = textW('abandon', sc) + sc; wc.height = 7 * sc + sc; wc.style.width = wc.width + 'px'; wc.style.height = wc.height + 'px';
+  drawPix(c, 'abandon', 0, 0, sc, '#ffffff', '#0c0a14');
+  // 原石图标：像素石块 + 金色晶脉
+  const rock = document.createElement('canvas'); rock.width = 15; rock.height = 10;
+  const rc = rock.getContext('2d'), cols = { o: '#0c0a14', L: '#6a5a94', h: '#a996d6', g: '#ffd159' };
+  ['....ooooooo.....', '..ooLLLLLLLoo...', '.oLLhLLLLLLLLo..', 'oLLLLLLLLhLLLLo.', 'oLLhLLLLLLLLLLo.', 'oLLLLLLhLLLLLLo.', 'oLLLLLLLLLLhLLo.', '.oLLhLLLLLLLLo..', '..oooLLLLLooo...', '....oooooooo....'].forEach((r, y) => [...r].forEach((ch, x) => { if (cols[ch]) { rc.fillStyle = cols[ch]; rc.fillRect(x, y, 1, 1); } }));
+  [[6, 2], [7, 3], [8, 4], [9, 4], [10, 5], [11, 6]].forEach(([x, y]) => { rc.fillStyle = '#ffd159'; rc.fillRect(x, y, 1, 1); });
+  const ri = el('roughIcon'); ri.src = rock.toDataURL(); ri.style.width = '112px'; ri.style.height = '75px';
+  el('bannerIcon').src = IMG.icon_trophy.src;
+  badges.forEach(b => b.querySelector('img').src = IMG.icon_trophy.src);
+  for (let i = 0; i < 7; i++) { const f = document.createElement('img'); f.className = 'px'; f.src = IMG.icon_flame.src; streak.querySelector('.flames').appendChild(f); }
+  flames.push(...streak.querySelector('.flames').children);
+  countN.style.display = 'inline-block';
+}
+
+function sceneChrome(t) {
+  let v = inout(t, 2.85, T.end - 0.05, 0.3, 0.2, 14); set(brand, v.o, 0, v.y);
+  const k = C.findIndex((c, i) => t >= c && t < C[i + 1]);
+  if (k < 0) set(chapter, 0);
+  else {
+    if (chno.textContent !== CH[k][0]) { chno.textContent = CH[k][0]; chname.textContent = CH[k][1]; }
+    pips.forEach((p, i) => p.className = i < k ? 'done' : i === k ? 'on' : '');
+    const p = tw(t, C[k], C[k] + 0.35, E.back), o = 1 - tw(t, C[k + 1] - 0.15, C[k + 1], E.in);
+    set(chapter, clamp(p * 2) * o, (1 - p) * -30, 0);
+  }
+  [...title.children].forEach((s, i) => { const p = tw(t, 1.1 + i * 0.1, 1.42 + i * 0.1, E.back), o = 1 - tw(t, 2.0, 2.4, E.in); s.style.transform = `translateY(${((1 - p) * 40 - (1 - o) * 50).toFixed(1)}px) scale(${(0.6 + 0.4 * p).toFixed(3)})`; s.style.opacity = (clamp(p * 1.6) * o).toFixed(3); });
+  set(title, t < 2.45 ? 1 : 0);
+  v = inout(t, 1.5, 2.4, 0.35, 0.25, 20); set(titleSub, v.o, 0, v.y);
+  const e0 = T.end + 0.75;
+  [...slogan.children].forEach((s, i) => { const p = tw(t, e0 + i * 0.07, e0 + 0.32 + i * 0.07, E.back); s.style.transform = `translateY(${((1 - p) * 50).toFixed(1)}px) scale(${(0.5 + 0.5 * p).toFixed(3)})`; s.style.opacity = clamp(p * 1.6).toFixed(3); });
+  set(slogan, t >= e0 ? 1 : 0);
+  v = inout(t, e0 + 0.75, 31, 0.4, 0.2, 24); set(sloganSub, v.o, 0, v.y);
+  v = inout(t, e0 + 1.1, 31, 0.4, 0.2, 24); set(sloganBrand, v.o, 0, v.y);
+}
+
+function sceneVocab(t) {                                   // 01 词汇：单词卡
+  const v = inout(t, C[0] + 0.2, C[1], 0.4, 0.2); if (!set(card, v.o, 0, v.y)) return;
+  const p = tw(t, T.q1 + 0.05, T.q1 + 0.4, E.back); stamp.style.transform = `rotate(-6deg) scale(${p.toFixed(3)})`; stamp.style.opacity = clamp(p * 2).toFixed(3);
+  sent.className = t >= T.q1 + 0.05 ? 'lit' : '';
+  const n = tw(t, T.q1 + 0.45, T.q1 + 0.8, E.back); next.style.transform = `scale(${n.toFixed(3)})`; next.style.opacity = clamp(n * 2).toFixed(3);
+}
+
+function sceneGain(t) {                                    // 02 获得：任务打勾 → 原石
+  const a = C[1], b = C[2], v = inout(t, a + 0.05, b, 0.3, 0.2, 30);
+  if (!set(el('tasks'), v.o, 0, v.y)) { set(rough, 0); set(roughRule, 0); return; }
+  tasks[0].className = t >= a + 0.3 ? 'task done' : 'task';
+  tasks[1].className = t >= T.q3 + 0.1 ? 'task done' : 'task';
+  const p = tw(t, T.q3 + 0.4, T.q3 + 0.75, E.back); set(rough, clamp(p * 2) * v.o, 0, (1 - p) * 40, 0.7 + 0.3 * p);
+  const r = inout(t, T.q3 + 0.7, b, 0.3, 0.2, 20); set(roughRule, r.o, 0, r.y);
+}
+
+function sceneCombo(t) {                                   // 03 练习：连击 ×10 → 成就解锁
+  const a = C[2], b = C[3], v = inout(t, a + 0.05, b, 0.3, 0.2, 30), hit = t >= T.ach;
+  const bump = 1 + 0.16 * (1 - tw(t, T.ach, T.ach + 0.3));
+  if (!set(combocv, v.o, 0, v.y, bump)) { set(el('comboBar'), 0); set(comboCap, 0); set(banner, 0); return; }
+  set(el('comboBar'), v.o, 0, v.y); set(comboCap, v.o, 0, v.y);
+  const c = combocv.getContext('2d'); c.clearRect(0, 0, 810, 230);
+  drawPix(c, hit ? '×10' : '×9', 0, 16, 26, hit ? '#ffd159' : '#f2efe6', '#0c0a14');
+  comboBar.forEach((cell, i) => cell.className = i < (hit ? 10 : 9) ? 'on' : '');
+  const p = tw(t, T.ach + 0.2, T.ach + 0.55, E.back); set(banner, clamp(p * 2) * v.o, 0, (1 - p) * 40);
+}
+
+const CURVE_COL = ['#8552b5', '#9466da', '#a06ac9', '#b997e0', '#5ee6eb', '#6ee79a', '#ffd159', '#ffb347', '#ff8a5c', '#ff5a76'];
+const NODE = ['5分', '30分', '睡前', '2天', '4天', '7天', '15天', '30天', '60天', '120天'];
+const diamond = (c, cx, cy, r) => { for (let k = -r; k <= r; k++) c.fillRect(Math.round(cx - (r - Math.abs(k))), Math.round(cy + k), 2 * (r - Math.abs(k)) + 1, 1); };
+function sceneProgress(t) {                                // 04 进度：记忆曲线 + 结算数字
+  const a = C[3], b = C[4], v = inout(t, a + 0.05, b, 0.3, 0.2, 30);
+  if (!set(curve, v.o, 0, v.y)) { set(el('tiles'), 0); set(streak, 0); return; }
+  set(curveCap, v.o, 0, v.y);
+  const c = curve.getContext('2d'), x = i => 40 + i * 81, y = i => 150 - i * 11, lit = i => a + 0.3 + i * 0.14;
+  c.clearRect(0, 0, 810, 220); c.font = '24px FPIX, sans-serif'; c.textAlign = 'center';
+  for (let i = 0; i < 9; i++) { c.fillStyle = t >= lit(i + 1) ? CURVE_COL[i] : '#35304a'; c.fillRect(x(i), y(i) - 3, 81, 6); c.fillRect(x(i + 1) - 3, y(i + 1), 6, y(i) - y(i + 1)); }
+  for (let i = 0; i < 10; i++) {
+    const on = t >= lit(i), k = tw(t, lit(i), lit(i) + 0.3, E.back), r = Math.round(on ? 8 + 8 * k : 8);
+    c.fillStyle = on ? CURVE_COL[i] : '#262234'; diamond(c, x(i), y(i), r);
+    c.fillStyle = '#0c0a14'; diamond(c, x(i), y(i), Math.max(2, Math.round(r * 0.35)));
+    c.fillStyle = on ? '#f2efe6' : '#6b6485'; c.fillText(NODE[i], x(i), 206);
+  }
+  const w = inout(t, a + 0.5, b, 0.35, 0.2, 30); set(el('tiles'), w.o, 0, w.y);
+  const cu = E.out(prog(t, a + 0.6, a + 1.9));
+  el('tv0').textContent = Math.round(100 * cu); el('tv1').textContent = Math.round(16 * cu); el('tv2').textContent = '+' + Math.round(355 * cu); el('tv3').textContent = Math.round(lerp(18, 25, cu));
+  tiles.forEach((tl, i) => { tl.style.transform = `scale(${(0.8 + 0.2 * tw(t, a + 0.5 + i * 0.08, a + 0.85 + i * 0.08, E.back)).toFixed(3)})`; });
+  const s = inout(t, a + 1.0, b, 0.35, 0.2, 30); set(streak, s.o, 0, s.y);
+  flames.forEach((f, i) => f.className = 'px' + (t >= a + 1.2 + i * 0.12 ? ' on' : ''));
+}
+
+function sceneForge(t) {                                   // 05 琢晶：三步 + 揭晓
+  const a = C[4], b = C[5], v = inout(t, a + 0.1, b, 0.3, 0.2, 30), ph = t < T.cut ? 0 : t < T.burst ? 1 : 2;
+  set(el('steps'), v.o, 0, v.y);
+  const r = inout(t, a + 0.4, b, 0.4, 0.2, 30); set(forgeRule, r.o, 0, r.y);
+  steps.forEach((s, i) => s.className = 'step' + (i < ph ? ' done' : i === ph ? ' on' : ''));
+  const q = inout(t, T.card, b, 0.35, 0.2, 40); set(reveal, q.o, 0, q.y);
+}
+
+function sceneCollect(t) {                                 // 06 累计：收藏格计数
+  const a = C[5], b = C[6], v = inout(t, a + 0.05, b, 0.3, 0.2, 24); if (!set(count, v.o, 0, v.y)) return;
+  const n = t >= a + 0.7 ? '13' : '12'; if (countN.textContent !== n) countN.textContent = n;
+  countN.style.transform = `scale(${(1 + 0.5 * (1 - tw(t, a + 0.7, a + 1.0))).toFixed(3)})`;
+}
+
+function sceneAchieve(t) {                                 // 07 成就：徽章逐个点亮
+  const a = C[6], b = T.end, v = inout(t, a + 0.05, b, 0.3, 0.2, 24);
+  set(achHead, v.o, 0, v.y); set(achBar, v.o, 0, v.y); set(el('badges'), v.o, 0, v.y);
+  achBar.firstElementChild.style.width = (45.45 * tw(t, a + 0.2, a + 1.2)).toFixed(2) + '%';
+  badges.forEach((bd, i) => { const tl = a + 0.2 + i * 0.4, on = t >= tl; bd.className = on ? 'badge on' : 'badge'; bd.style.transform = `scale(${(on ? 1 + 0.18 * (1 - tw(t, tl, tl + 0.3, E.back)) : 1).toFixed(3)})`; });
+}
+
+function drawSub(t) {
+  const s = SUBS.find(s => t >= s[0] && t < s[1]);
+  if (!s) { set(sub, 0); return; }
+  if (subtxt.textContent !== s[2]) subtxt.textContent = s[2];
+  const i = tw(t, s[0], s[0] + 0.2); set(sub, Math.min(i, 1 - tw(t, s[1] - 0.2, s[1], E.in)), 0, (1 - i) * 14);
+}
+
+/* ---------- 总渲染：画面完全是时间 t 的函数，可任意暂停 / 定位 ---------- */
+function render(t) {
+  t = clamp(t, 0, DUR);
+  drawBg(t); drawPhone(t); drawSprites(t); drawFx(t);
+  const [px, py] = phonePos(t), [sx, sy] = shakeAt(t);
+  phone.style.visibility = t >= 2.2 && t < T.end + 0.6 ? 'visible' : 'hidden';
+  phone.style.transform = `translate(${px}px,${py}px)`;
+  world.style.transform = `translate(${sx}px,${sy}px)`;
+  flash.style.opacity = flashAt(t).toFixed(3);
+  sceneChrome(t); sceneVocab(t); sceneGain(t); sceneCombo(t); sceneProgress(t); sceneForge(t); sceneCollect(t); sceneAchieve(t); drawSub(t);
+  bar.style.width = (t / DUR * 100).toFixed(2) + '%';
+}
+
+/* ---------- 播放控制 ---------- */
+let playing = true, cur = 0, t0 = 0;
+const Q = new URLSearchParams(location.search);
+const seek = t => { cur = clamp(t, 0, DUR - 0.001); t0 = performance.now() - cur * 1000; render(cur); };
+function frame(now) { if (playing) { cur = (now - t0) / 1000; if (cur >= DUR) { t0 = now; cur = 0; } render(cur); } requestAnimationFrame(frame); }
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { playing = !playing; if (playing) t0 = performance.now() - cur * 1000; e.preventDefault(); }
+  else if (e.key === 'ArrowRight') seek(cur + 1); else if (e.key === 'ArrowLeft') seek(cur - 1);
+  else if (e.key === 'r' || e.key === 'R') { seek(0); playing = true; }
+});
+el('bar').addEventListener('click', e => { const r = el('bar').getBoundingClientRect(); seek((e.clientX - r.left) / r.width * DUR); });
+const fit = () => { stage.style.transform = `scale(${Math.min(innerWidth / 1440, innerHeight / 1080)})`; };
+addEventListener('resize', fit); fit();
+window.__seek = t => { playing = false; render(t); };                       // 供逐帧检查：__seek(12.5) 冻结在第 12.5 秒
+(async () => {
+  let done = 0; const pct = el('loadpct');
+  await Promise.all(jobs.map(j => load(j).then(() => { pct.textContent = Math.round(++done / jobs.length * 100); })));
+  await document.fonts.load('24px FPIX', '词晶矿脉').catch(() => { });
+  initStatic();
+  el('loading').remove();
+  if (Q.has('t')) { playing = false; render(parseFloat(Q.get('t')) || 0); }
+  else { t0 = performance.now(); requestAnimationFrame(frame); }
+  if (Q.has('clean')) el('hint').remove(); else setTimeout(() => { el('hint').style.opacity = 0; }, 6000);
+})().catch(e => { el('loading').textContent = e.message; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "word-gem-promo-tools",
+  "private": true,
+  "type": "module",
+  "description": "录制真实 App 画面并导出宝石素材，供宣传片 index.html 使用",
+  "scripts": { "capture": "node capture.mjs" },
+  "dependencies": { "playwright": "^1.56.0", "sharp": "^0.35.5" }
+}
